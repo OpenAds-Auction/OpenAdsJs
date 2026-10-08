@@ -118,6 +118,7 @@ export const NATIVE_KEYS = {
   phone: 'oa_native_phone',
   price: 'oa_native_price',
   salePrice: 'oa_native_saleprice',
+  video: 'oa_native_video',
   rendererUrl: 'oa_renderer_url',
   adTemplate: 'oa_adTemplate'
 };
