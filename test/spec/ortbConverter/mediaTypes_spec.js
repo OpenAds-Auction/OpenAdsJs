@@ -41,15 +41,17 @@ describe('ortb -> pbjs mediaType conversion based on ext.openads.type', () => {
   testMtype(extPrebidMediaType);
   describe('respects ext.openads.type', () => {
     Object.values(ORTB_MTYPES).forEach(mediaType => {
-      const response = {};
-      extPrebidMediaType(response, {
-        ext: {
-          openads: {
-            type: mediaType
+      it(`${mediaType}`, () => {
+        const response = {};
+        extPrebidMediaType(response, {
+          ext: {
+            openads: {
+              type: mediaType
+            }
           }
-        }
-      }, {});
-      expect(response.mediaType).to.eql(mediaType);
+        }, {});
+        expect(response.mediaType).to.eql(mediaType);
+      });
     });
   });
 
