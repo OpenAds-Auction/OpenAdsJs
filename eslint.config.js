@@ -295,7 +295,13 @@ module.exports = [
     }
   }),
   {
-    files: ['**/*BidAdapter.js'],
+    files: [
+      '**/*BidAdapter.{js,mjs,ts,mts}',
+      '**/*BidAdapter/**/*.{js,mjs,ts,mts}'
+    ],
+    ignores: [
+      'modules/openadsServerBidAdapter/**/*'
+    ],
     rules: {
       'no-restricted-imports': [
         'error', {
