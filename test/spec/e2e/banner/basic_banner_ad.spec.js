@@ -9,10 +9,10 @@ const CREATIVE_IFRAME_CSS_SELECTOR = 'iframe[id="' + CREATIVE_IFRAME_ID + '"]';
 const EXPECTED_TARGETING_KEYS = {
   'oa_format': 'banner',
   'oa_pb': '0.50',
-  'oa_bidder': 'appnexus',
-  'oa_format_appnexus': 'banner',
-  'oa_pb_appnexus': '0.50',
-  'oa_bidder_appnexus': 'appnexus'
+  'oa_bidder': 'msft',
+  'oa_format_msft': 'banner',
+  'oa_pb_msft': '0.50',
+  'oa_bidder_msft': 'msft'
 };
 
 Object.entries({
@@ -32,7 +32,7 @@ Object.entries({
 
       expect(targetingKeys).to.include(EXPECTED_TARGETING_KEYS);
       expect(targetingKeys.oa_adid).to.be.a('string');
-      expect(targetingKeys.oa_adid_appnexus).to.be.a('string');
+      expect(targetingKeys.oa_adid_msft).to.be.a('string');
       expect(targetingKeys.oa_size).to.satisfy((size) => size === '300x250' || '300x600');
     });
   });
