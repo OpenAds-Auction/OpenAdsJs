@@ -69,6 +69,35 @@ export const pubcid: string | undefined = oajs.getUserIds().pubcid;
 // @ts-expect-error
 export const notANumber: number | undefined = oajs.getUserIds().pubcid;
 `,
+  // Literal provider names are inferred at the setter, including through the type-only API.
+  'providerConfig.ts': `
+import oajs from 'openads.js';
+import type {PrebidJS, UserIdConfig} from 'openads.js/types.d.ts';
+import 'openads.js/modules/sharedIdSystem';
+import 'openads.js/modules/geolocationRtdProvider';
+declare const typedPbjs: PrebidJS;
+declare const dynamicName: string;
+const sharedId: UserIdConfig<'sharedId'> = {name: 'sharedId', params: {create: false}};
+oajs.setConfig({userSync: {userIds: [sharedId]}});
+typedPbjs.setConfig({userSync: {userIds: [{name: 'sharedId', params: {create: true}}, {name: 'custom', params: {anything: 1}}]}});
+oajs.mergeConfig({realTimeData: {dataProviders: [{name: 'geolocation', params: {requestPermission: true}}, {name: 'custom', anything: 1}]}});
+oajs.setConfig({userSync: {userIds: [{name: dynamicName, params: {anything: 1}}]}});
+// @ts-expect-error - a known ID provider cannot use the untyped fallback
+typedPbjs.setConfig({userSync: {userIds: [{name: 'sharedId', params: {create: 'invalid'}}]}});
+// @ts-expect-error - excess params are rejected, even alongside a custom provider
+oajs.setConfig({userSync: {userIds: [{name: 'custom', params: {foo: true}}, {name: 'sharedId', params: {create: false, foo: true}}]}});
+// @ts-expect-error - mergeConfig shares the same ID validation
+oajs.mergeConfig({userSync: {userIds: [{name: 'sharedId', params: {create: 'invalid'}}]}});
+// @ts-expect-error - known RTD provider params are also checked
+typedPbjs.setConfig({realTimeData: {dataProviders: [{name: 'geolocation', params: {requestPermission: 'invalid'}}]}});
+// @ts-expect-error - custom RTD providers do not weaken known ones
+oajs.mergeConfig({realTimeData: {dataProviders: [{name: 'custom', params: {anything: 1}}, {name: 'geolocation', params: {foo: true}}]}});
+oajs.setBidderConfig({bidders: [dynamicName], config: {userSync: {userIds: [sharedId]}}});
+// @ts-expect-error - bidder config also infers provider names, independent of bidder names
+oajs.setBidderConfig({bidders: [dynamicName], config: {userSync: {userIds: [{name: 'sharedId', params: {create: 'invalid'}}]}}});
+// @ts-expect-error - merging bidder config checks RTD params
+oajs.mergeBidderConfig({bidders: ['appnexus'], config: {realTimeData: {dataProviders: [{name: 'geolocation', params: {requestPermission: 'invalid'}}]}}});
+`,
 };
 
 function createConsumer(workDir, {moduleResolution, module}, type) {
