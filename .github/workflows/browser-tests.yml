@@ -110,7 +110,7 @@ jobs:
       ./.github/workflows/run-tests.yml
     with:
       built-key: ${{ needs.build.outputs.linux }}
-      test-cmd: gulp test-build-logic
+      test-cmd: npx gulp test-build-logic
 
   e2e-tests:
     needs: [setup, build]
@@ -127,7 +127,7 @@ jobs:
       built-key: ${{ needs.build.outputs[matrix.browser.os] }}
       test-cmd: npx gulp e2e-test-nobuild --local
       chunks: 1
-      runs-on: ${{ matrix.browser.runsOn || 'ubuntu-latest' }}
+      runs-on: ${{ matrix.browser.runsOn || 'ubuntu-24.04' }}
       configure-safari: ${{ matrix.browser.os == 'macos' }}
       browserstack: false
 
