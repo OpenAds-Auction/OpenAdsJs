@@ -127,7 +127,7 @@ jobs:
       built-key: ${{ needs.build.outputs[matrix.browser.os] }}
       test-cmd: npx gulp e2e-test-nobuild --local
       chunks: 1
-      runs-on: ${{ matrix.browser.runsOn || 'ubuntu-24.04' }}
+      runs-on: ${{ matrix.browser.runsOn || 'ubuntu-latest' }}
       configure-safari: ${{ matrix.browser.os == 'macos' }}
       browserstack: false
 

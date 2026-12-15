@@ -168,7 +168,6 @@ jobs:
     with:
       built-key: ${{ needs.build-es5.outputs.linux }}
       test-cmd: npx gulp e2e-test-nobuild --ES5
-      runs-on: ubuntu-24.04
       chunks: 1
       browserstack: true
       browserstack-sessions: ${{ fromJSON(needs.setup-es5.outputs.sessions) }}
