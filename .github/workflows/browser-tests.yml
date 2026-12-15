@@ -31,7 +31,7 @@ jobs:
   setup:
     needs: build
     name: "Define testing strategy"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       unitBrowsers: ${{ toJSON(fromJSON(steps.define.outputs.result).unitBrowsers) }}
       e2eBrowsers: ${{ toJSON(fromJSON(steps.define.outputs.result).e2eBrowsers) }}
@@ -127,7 +127,7 @@ jobs:
       built-key: ${{ needs.build.outputs[matrix.browser.os] }}
       test-cmd: npx gulp e2e-test-nobuild --local
       chunks: 1
-      runs-on: ${{ matrix.browser.runsOn || 'ubuntu-latest' }}
+      runs-on: ${{ matrix.browser.runsOn || 'ubuntu-24.04' }}
       configure-safari: ${{ matrix.browser.os == 'macos' }}
       browserstack: false
 
@@ -146,7 +146,7 @@ jobs:
       built-key: ${{ needs.build.outputs[matrix.browser.os] }}
       test-cmd: npx gulp test-only-nobuild --browsers ${{ matrix.browser.name }} ${{ matrix.browser.coverage && '--coverage' || '--no-coverage' }}
       chunks: 8
-      runs-on: ${{ matrix.browser.runsOn || 'ubuntu-latest' }}
+      runs-on: ${{ matrix.browser.runsOn || 'ubuntu-24.04' }}
 
   browserstack-tests:
     needs: setup
