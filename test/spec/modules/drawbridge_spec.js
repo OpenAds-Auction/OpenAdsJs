@@ -952,12 +952,16 @@ describe('drawbridge module', () => {
       it('allows federation when oajs enforces GPP', () => {
         gppInScope();
         getGlobal().installedModules = ['gppControl_usnat'];
-        config.setConfig({ consentManagement: { gpp: {} } });
+        // Stub the read instead of config.setConfig(): setConfig fires config listeners, and whenever
+        // consentManagementGpp is bundled in the same karma chunk its listener activates the real GPP
+        // consent module, which rejects allConsent.promise ('GPP CMP not found') and makes the hook skip.
+        const getConfig = sinon.stub(config, 'getConfig').callThrough();
+        getConfig.withArgs('consentManagement').returns({ gpp: {} });
         useHost(makeHost({ eids: usEid }));
         const options = {};
         return drawbridgeHook(sinon.spy(), options, { mkDelay: neverDelay }).then(() => {
           expect(options.ortb2Fragments.global.user.ext.eids.map(e => e.source)).to.deep.equal(['id5-sync.com']);
-        });
+        }).finally(() => getConfig.restore());
       });
 
       it('allows federation when the host enforces GPP', () => {
