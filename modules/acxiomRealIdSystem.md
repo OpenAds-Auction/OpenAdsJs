@@ -34,7 +34,7 @@ The following configuration parameters are available:
 Both `partnerId` and `hem` are required. `partnerId` alone will not resolve — with no `params.hem` the API has nothing to match on and always returns an empty result, so **no ID is resolved or stored**.
 
 ```javascript
-pbjs.setConfig({
+oajs.setConfig({
   userSync: {
     userIds: [{
       name: 'acxiomRealId',
@@ -61,7 +61,7 @@ If the hashed email is available at page-configuration time, set it directly in 
 Because the email is often only known after the user logs in (i.e. after the initial Prebid config), you can supply the `hem` later by re-setting the User ID configuration and refreshing:
 
 ```javascript
-pbjs.setConfig({
+oajs.setConfig({
   userSync: {
     // setConfig REPLACES userSync.userIds, so re-list all of your userId configs here.
     userIds: [
@@ -74,7 +74,7 @@ pbjs.setConfig({
     ]
   }
 });
-pbjs.refreshUserIds(); // re-run resolution now that a hem is available
+oajs.refreshUserIds(); // re-run resolution now that a hem is available
 ```
 
 > Use `setConfig` (which replaces `userSync.userIds`) and re-list all of your userId configs. Do **not** use `mergeConfig` to add the `hem` — it appends to the array and would create a duplicate `acxiomRealId` entry instead of updating the existing one.
@@ -88,7 +88,7 @@ pbjs.refreshUserIds(); // re-run resolution now that a hem is available
 ### Configuration with Custom API URL
 
 ```javascript
-pbjs.setConfig({
+oajs.setConfig({
   userSync: {
     userIds: [{
       name: 'acxiomRealId',

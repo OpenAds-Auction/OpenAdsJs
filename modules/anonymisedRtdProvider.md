@@ -65,7 +65,7 @@ No additional configuration is required. This entry is independent of the `cohor
 A publisher who wants only this entry, and who already installs the Anonymised Marketing Tag on the page directly, can configure the module with `name` alone. Note that `params.tagConfig.clientId` is what makes this module load the Marketing Tag: omit `params` and the tag must be installed by other means, or no audience signals will be available to read:
 
 ```javascript
- pbjs.setConfig({
+ oajs.setConfig({
    realTimeData: {
      dataProviders: [
        {
