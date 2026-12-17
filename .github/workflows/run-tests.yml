@@ -37,7 +37,7 @@ on:
       runs-on:
         description: Runner image
         required: false
-        default: ubuntu-latest
+        default: ubuntu-24.04
         type: string
       configure-safari:
         description: Configure Safari
@@ -75,7 +75,7 @@ permissions:
 jobs:
   define:
     name: "Define chunks"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       chunks: ${{ steps.chunks.outputs.chunks }}
       id: ${{ steps.chunks.outputs.id }}
@@ -209,7 +209,7 @@ jobs:
     if: ${{ needs.run-tests.outputs.coverage }}
     needs: [define, run-tests]
     name: 'Collect coverage results'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       coverage: ${{ steps.save.outputs.name }}
     steps:
