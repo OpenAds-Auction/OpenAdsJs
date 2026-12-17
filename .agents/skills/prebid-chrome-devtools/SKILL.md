@@ -94,12 +94,12 @@ this historical experimental switch.
 
    ```js
    () => {
-     window.pbjs?.setConfig({debug: true});
-     return window.pbjs?.getConfig('debug');
+     window.oajs?.setConfig({debug: true});
+     return window.oajs?.getConfig('debug');
    }
    ```
 
-   Adapt `pbjs` to the page's Prebid global when necessary. Prefer the page's
+   Adapt `oajs` to the page's Prebid global when necessary. Prefer the page's
    known global over guessing.
 3. Wait briefly for `devtoolsMcp-standalone.js` to load. A build that includes
    `devtoolsMcp` installs it directly; otherwise debug mode triggers its
@@ -146,7 +146,7 @@ back as a filter:
 
 ```text
 toolName: summary
-params: {"instance":"pbjs"}
+params: {"instance":"oajs"}
 ```
 
 ### `auctions`
@@ -156,7 +156,7 @@ floors, auction metrics, and TTL/cache timing.
 
 ```text
 toolName: auctions
-params: {"instance":"pbjs","auctionId":"<auction-id>"}
+params: {"instance":"oajs","auctionId":"<auction-id>"}
 ```
 
 Omit either filter to include all matching instances or auctions. Compare
@@ -173,7 +173,7 @@ details.
 
 ```text
 toolName: events
-params: {"instance":"pbjs","auctionId":"<auction-id>","limit":100}
+params: {"instance":"oajs","auctionId":"<auction-id>","limit":100}
 ```
 
 Filter by `eventType` when testing a specific transition, for example
