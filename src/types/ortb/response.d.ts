@@ -8,7 +8,7 @@ export interface ORTBBid extends Bid {
   ext: Ext & {
     dsa?: DSAResponse
     dchain?: DemandChain
-    prebid?: Ext & {
+    openads?: Ext & {
       deal?: DealExt
     }
   }

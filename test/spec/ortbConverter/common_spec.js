@@ -33,23 +33,23 @@ describe('common processors', () => {
         return resp.meta.deal;
       }
 
-      it('is not set if bid has no ext.prebid.deal', () => {
+      it('is not set if bid has no ext.openads.deal', () => {
         expect(dealMetaFor({ dealid: 'deal-1' })).to.not.exist;
       });
 
       it('is not set if bid has no dealid', () => {
-        expect(dealMetaFor({ ext: { prebid: { deal: { type: 1, cpm: 5 } } } })).to.not.exist;
+        expect(dealMetaFor({ ext: { openads: { deal: { type: 1, cpm: 5 } } } })).to.not.exist;
       });
 
-      it('is not set if ext.prebid.deal is not an object', () => {
-        expect(dealMetaFor({ dealid: 'deal-1', ext: { prebid: { deal: 'sponsorship' } } })).to.not.exist;
+      it('is not set if ext.openads.deal is not an object', () => {
+        expect(dealMetaFor({ dealid: 'deal-1', ext: { openads: { deal: 'sponsorship' } } })).to.not.exist;
       });
 
-      it('is normalized from ext.prebid.deal', () => {
+      it('is normalized from ext.openads.deal', () => {
         expect(dealMetaFor({
           dealid: 'deal-1',
           ext: {
-            prebid: {
+            openads: {
               deal: { type: 2, cpm: 5, priority_adjusted_cpm: 10, on_schedule: 0.8, priority: 3 }
             }
           }
@@ -65,8 +65,8 @@ describe('common processors', () => {
         [1.5, 0],
         [undefined, 0]
       ].forEach(([type, expected]) => {
-        it(`sets type ${expected} when ext.prebid.deal.type is ${typeof type} ${type}`, () => {
-          expect(dealMetaFor({ dealid: 'deal-1', ext: { prebid: { deal: { type } } } }).type).to.equal(expected);
+        it(`sets type ${expected} when ext.openads.deal.type is ${typeof type} ${type}`, () => {
+          expect(dealMetaFor({ dealid: 'deal-1', ext: { openads: { deal: { type } } } }).type).to.equal(expected);
         });
       });
 
@@ -74,7 +74,7 @@ describe('common processors', () => {
         expect(dealMetaFor({
           dealid: 'deal-1',
           ext: {
-            prebid: {
+            openads: {
               deal: { type: 1, cpm: -1, priority_adjusted_cpm: Infinity, on_schedule: '0.5', priority: 1.5, extra: 'ignored' }
             }
           }
@@ -82,7 +82,7 @@ describe('common processors', () => {
       });
 
       it('allows negative integer priority', () => {
-        expect(dealMetaFor({ dealid: 'deal-1', ext: { prebid: { deal: { type: 4, priority: -1 } } } }).priority).to.equal(-1);
+        expect(dealMetaFor({ dealid: 'deal-1', ext: { openads: { deal: { type: 4, priority: -1 } } } }).priority).to.equal(-1);
       });
     });
   });

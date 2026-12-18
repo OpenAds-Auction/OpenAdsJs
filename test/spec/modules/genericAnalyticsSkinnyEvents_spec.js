@@ -88,7 +88,7 @@ describe('Generic analytics skinny events', () => {
       size: '300x250',
       dealId: 'deal',
       meta: { advertiserDomains: ['example.com'] },
-      adserverTargeting: { hb_pb: '1.50' },
+      adserverTargeting: { oa_pb: '1.50' },
       floorData: { floorValue: 1, floorCurrency: 'USD' },
       requestTimestamp: 1000,
       responseTimestamp: 1200,

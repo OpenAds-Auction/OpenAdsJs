@@ -1,7 +1,7 @@
 // https://github.com/prebid/Prebid.js/issues/15602
 
 /**
- * Deal metadata extension (`seatbid[].bid[].ext.prebid.deal`).
+ * Deal metadata extension (`seatbid[].bid[].ext.openads.deal`).
  */
 export type DealExt = Partial<{
   /**

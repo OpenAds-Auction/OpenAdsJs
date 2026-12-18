@@ -16,7 +16,7 @@ type BidIdentifiers = ContextIdentifiers & {
 };
 
 /**
- * Deal metadata (corresponds to ORTB `bid.ext.prebid.deal`).
+ * Deal metadata (corresponds to ORTB `bid.ext.openads.deal`).
  * @see https://github.com/prebid/Prebid.js/issues/15602
  */
 export interface DealMeta {

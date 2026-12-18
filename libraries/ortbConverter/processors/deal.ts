@@ -7,13 +7,13 @@ function isNonNegativeNumber(value: unknown): value is number {
 }
 
 /**
- * Normalize ORTB `bid.ext.prebid.deal` into the shape used for `bidResponse.meta.deal`.
+ * Normalize ORTB `bid.ext.openads.deal` into the shape used for `bidResponse.meta.deal`.
  * Only known, correctly typed fields are copied. Deal metadata is ignored unless the bid has a `dealid`.
  * @param bid - ORTB bid object.
  * @returns the normalized deal metadata, or undefined if there is none.
  */
 export function getDealMeta(bid: ORTBBid): DealMeta | undefined {
-  const deal = bid.ext?.prebid?.deal;
+  const deal = bid.ext?.openads?.deal;
   if (!bid.dealid || !isPlainObject(deal)) {
     return;
   }
