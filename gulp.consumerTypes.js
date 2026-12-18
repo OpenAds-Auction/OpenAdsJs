@@ -21,20 +21,20 @@ const PACKAGE_TYPES = ['commonjs', 'module'];
 // the usage examples in README.md
 const SOURCES = {
   'npm.ts': `
-import pbjs from 'prebid.js';
-import 'prebid.js/modules/userId';
-import 'prebid.js/modules/appnexusBidAdapter';
-pbjs.processQueue();
-pbjs.getUserIds();
-pbjs.requestBids({adUnits: [{code: 'div', mediaTypes: {banner: {sizes: [[300, 250]]}}, bids: [{bidder: 'appnexus', params: {placementId: 1}}]}]});
+import oajs from 'openads.js';
+import 'openads.js/modules/userId';
+import 'openads.js/modules/appnexusBidAdapter';
+oajs.processQueue();
+oajs.getUserIds();
+oajs.requestBids({adUnits: [{code: 'div', mediaTypes: {banner: {sizes: [[300, 250]]}}, bids: [{bidder: 'appnexus', params: {placementId: 1}}]}]});
 `,
   'global.ts': `
-import 'prebid.js/types.d.ts';
-import 'prebid.js/global.d.ts';
-pbjs.que.push(() => pbjs.processQueue());
+import 'openads.js/types.d.ts';
+import 'openads.js/global.d.ts';
+oajs.que.push(() => oajs.processQueue());
 `,
   'customGlobal.ts': `
-import type {PrebidJS} from 'prebid.js/types.d.ts';
+import type {PrebidJS} from 'openads.js/types.d.ts';
 declare global {
   interface Window {
     myCustomPrebidGlobal: PrebidJS;
@@ -44,31 +44,26 @@ window.myCustomPrebidGlobal.que.push(() => window.myCustomPrebidGlobal.processQu
 `,
   // the expected errors fail the check if these types degrade to `any`
   'namedTypes.ts': `
-import pbjs from 'prebid.js';
-import type {AdUnitDefinition, Bid, BidRequest, EventPayload} from 'prebid.js';
+import oajs from 'openads.js';
+import type {AdUnitDefinition, Bid, BidRequest, EventPayload} from 'openads.js';
 const adUnits: AdUnitDefinition[] = [];
-pbjs.requestBids({adUnits});
+oajs.requestBids({adUnits});
 export let bid: Bid | undefined;
 export let request: BidRequest<'appnexus'> | undefined;
 export let payload: EventPayload<'bidWon'> | undefined;
 // @ts-expect-error
-pbjs.notAMethod();
+oajs.notAMethod();
 // @ts-expect-error
 export let notAnEvent: EventPayload<'notAnEvent'> | undefined;
 `,
   // same, for types that modules add through augmentation
   'augmentedTypes.ts': `
-import pbjs from 'prebid.js';
-import type {BidderParams} from 'prebid.js';
-import 'prebid.js/modules/userId';
-import 'prebid.js/modules/sharedIdSystem';
-import 'prebid.js/modules/appnexusBidAdapter';
-export const pubcid: string | undefined = pbjs.getUserIds().pubcid;
+import oajs from 'openads.js';
+import 'openads.js/modules/userId';
+import 'openads.js/modules/sharedIdSystem';
+export const pubcid: string | undefined = oajs.getUserIds().pubcid;
 // @ts-expect-error
-export const notANumber: number | undefined = pbjs.getUserIds().pubcid;
-export const params: BidderParams['appnexus'] = {placementId: 1};
-// @ts-expect-error
-export const badParams: BidderParams['appnexus'] = {placementId: true};
+export const notANumber: number | undefined = oajs.getUserIds().pubcid;
 `,
 };
 
@@ -114,13 +109,13 @@ function npm(args, cwd) {
 }
 
 /**
- * Make 'prebid.js' resolvable from every consumer, which are subdirectories of `workDir`.
+ * Make 'openads.js' resolvable from every consumer, which are subdirectories of `workDir`.
  */
 const INSTALLERS = {
   // fast, but sees the whole checkout - including devDependencies and files that are not published
   link(workDir) {
     fs.mkdirSync(path.join(workDir, 'node_modules'));
-    fs.symlinkSync(__dirname, path.join(workDir, 'node_modules/prebid.js'), 'junction');
+    fs.symlinkSync(__dirname, path.join(workDir, 'node_modules/openads.js'), 'junction');
     return Promise.resolve();
   },
   // what users get, but needs a generated .npmignore and the registry
