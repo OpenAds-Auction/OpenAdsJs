@@ -1,9 +1,9 @@
 <!--
   Ad server first: this page runs an auction for 2 adunits in which the ad
-  server bids into Prebid like any other bidder, instead of Prebid setting
+  server bids into OpenAds like any other bidder, instead of OpenAds setting
   targeting (e.g. setTargetingForGPTAsync) and handing the decision to the
   ad server. Once bids are back, the page renders the most desirable bid for
-  each adunit (see pbjs.getBestBids) directly.
+  each adunit (see oajs.getBestBids) directly.
 
   Notes:
 
@@ -12,13 +12,13 @@
   - this approach assumes that the adunit.code is the div name. There
   are many other ways to match the adunit to the div.
   - there's not a separate failsafe timeout here. Since the ad server competes
-  inside the Prebid auction rather than waiting on it, Prebid's timeout is
+  inside the OpenAds auction rather than waiting on it, OpenAds' timeout is
   sufficient.
 -->
 
 <html>
 <head>
-    <script type="text/javascript" src="../../build/dev/prebid.js" async></script>
+    <script type="text/javascript" src="../../build/dev/openads.js" async></script>
     <script>
       const adUnits = [
         {
@@ -55,17 +55,17 @@
         }
       ];
 
-      window.pbjs = window.pbjs || {};
-      pbjs.que = pbjs.que || [];
+      window.oajs = window.oajs || {};
+      oajs.que = oajs.que || [];
 
-      pbjs.que.push(function () {
-        pbjs.setConfig({
+      oajs.que.push(function () {
+        oajs.setConfig({
           debugging: {
             enabled: true,
             intercept: [{when: {}}]
           }
         })
-        pbjs.addAdUnits(adUnits);
+        oajs.addAdUnits(adUnits);
       });
 
       // no targeting is set and no ad server call is made here: the ad server
@@ -73,7 +73,7 @@
       // you could instead pass an array of adUnits
       // to getBestBids() if desired
       function renderAllAdUnits() {
-        pbjs.getBestBids()
+        oajs.getBestBids()
           .forEach(renderOne);
       }
 
@@ -94,14 +94,14 @@
             })
             div.appendChild(iframe);
             const iframeDoc = iframe.contentWindow.document;
-            pbjs.renderAd(iframeDoc, winningBid.adId);
+            oajs.renderAd(iframeDoc, winningBid.adId);
           }
         }
 
       }
 
-      pbjs.que.push(function () {
-        pbjs.requestBids({
+      oajs.que.push(function () {
+        oajs.requestBids({
           timeout: 2000,
           bidsBackHandler: renderAllAdUnits
         });
