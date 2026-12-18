@@ -45,7 +45,7 @@ export interface DealMeta {
   priority?: number;
   /**
    * Who validated the deal metadata; Prebid Server sets `"adserver"` on metadata from bidders listed in the request's
-   * `ext.prebid.as.apb`. Informational only: whether Prebid.js trusts the metadata depends on `allowPriorityBids`, not on this field.
+   * `ext.openads.as.apb`. Informational only: whether Prebid.js trusts the metadata depends on `allowPriorityBids`, not on this field.
    */
   source?: string;
 }

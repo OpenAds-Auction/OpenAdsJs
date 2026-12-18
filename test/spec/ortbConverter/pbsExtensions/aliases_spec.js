@@ -121,9 +121,9 @@ describe('PBS - ortb ext.openads.aliases', () => {
     });
   });
 
-  it('sets ext.prebid.aliasgvlids.BIDDER when the GVL ID list has a single element', () => {
+  it('sets ext.openads.aliasgvlids.BIDDER when the GVL ID list has a single element', () => {
     initAlias({ gvlid: [24] });
-    expect(setAliases({ bidderCode: 'alias' }).ext.prebid.aliasgvlids).to.eql({ alias: 24 });
+    expect(setAliases({ bidderCode: 'alias' }).ext.openads.aliasgvlids).to.eql({ alias: 24 });
   });
 
   Object.entries({
@@ -133,11 +133,11 @@ describe('PBS - ortb ext.openads.aliases', () => {
       initAlias({ gvlid: 24 });
     }
   }).forEach(([t, setup]) => {
-    it(`does not set ext.prebid.aliasgvlids.BIDDER when ${t} has multiple GVL IDs`, () => {
+    it(`does not set ext.openads.aliasgvlids.BIDDER when ${t} has multiple GVL IDs`, () => {
       setup();
       expect(setAliases({ bidderCode: 'alias' })).to.eql({
         ext: {
-          prebid: {
+          openads: {
             aliases: {
               alias: 'bidder'
             }
