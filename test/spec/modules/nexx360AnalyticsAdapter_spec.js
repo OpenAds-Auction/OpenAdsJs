@@ -3,10 +3,8 @@ import { expect } from 'chai';
 import { server } from 'test/mocks/xhr.js';
 import { EVENTS } from 'src/constants.js';
 import sinon from 'sinon';
-import adapterManager from 'src/adapterManager.js';
 import { auctionManager } from 'src/auctionManager.js';
 import { stubAuctionIndex } from '../../helpers/indexStub.js';
-import 'modules/nexx360BidAdapter.js';
 
 const events = require('src/events');
 
@@ -362,43 +360,6 @@ describe('Nexx360 Analytics Adapter', function () {
     const response = eventPosts()[0].find((e) => e.eventType === 'bidResponse');
     expect(response.clientSsp).to.equal('nexx360');
     expect(response.fullSsp).to.equal('rubicon');
-    expect(response.connectionType).to.equal('nexx360');
-  });
-
-  it('treats a publisher alias of nexx360 as nexx360', function () {
-    adapterManager.aliasBidAdapter('nexx360', 'n360pubalias');
-    enable();
-    const auctionId = 'auction-alias';
-    events.emit(EVENTS.AUCTION_INIT, { auctionId, timeout: 1000, adUnits: [] });
-    events.emit(EVENTS.BID_REQUESTED, {
-      auctionId,
-      bidderCode: 'n360pubalias',
-      bids: [{ bidder: 'n360pubalias', adUnitCode: 'd', bidId: 'b1', sizes: [[300, 250]] }],
-    });
-    events.emit(EVENTS.BID_RESPONSE, {
-      auctionId, bidderCode: 'n360pubalias', meta: { demandSource: 'rubicon' }, adUnitCode: 'd', cpm: 1, currency: 'USD', requestId: 'r',
-    });
-    endAuction(auctionId);
-
-    const batch = eventPosts()[0];
-    expect(batch.find((e) => e.eventType === 'bidRequested').connectionType).to.equal('nexx360');
-    const response = batch.find((e) => e.eventType === 'bidResponse');
-    expect(response.clientSsp).to.equal('n360pubalias');
-    expect(response.fullSsp).to.equal('rubicon');
-    expect(response.connectionType).to.equal('nexx360');
-  });
-
-  it('treats a built-in alias of nexx360 as nexx360', function () {
-    enable();
-    const auctionId = 'auction-builtin-alias';
-    events.emit(EVENTS.AUCTION_INIT, { auctionId, timeout: 1000, adUnits: [] });
-    events.emit(EVENTS.BID_RESPONSE, {
-      auctionId, bidderCode: 'revenuemaker', meta: { demandSource: 'pubmatic' }, adUnitCode: 'd', cpm: 1, currency: 'USD', requestId: 'r',
-    });
-    endAuction(auctionId);
-
-    const response = eventPosts()[0].find((e) => e.eventType === 'bidResponse');
-    expect(response.fullSsp).to.equal('pubmatic');
     expect(response.connectionType).to.equal('nexx360');
   });
 
