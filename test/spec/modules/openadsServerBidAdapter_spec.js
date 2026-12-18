@@ -29,7 +29,7 @@ import * as activityRules from 'src/activities/rules.js';
 import { hook } from '../../../src/hook.js';
 import { decorateAdUnitsWithNativeParams } from '../../../src/native.js';
 import { auctionManager } from '../../../src/auctionManager.js';
-import * as pbsOrtbConverter from 'modules/prebidServerBidAdapter/ortbConverter.js';
+import * as pbsOrtbConverter from 'modules/openadsServerBidAdapter/ortbConverter.js';
 import * as untrustedJson from 'src/utils/untrustedJson.js';
 import { stubAuctionIndex } from '../../helpers/indexStub.js';
 import { registerBidder } from 'src/adapters/bidderFactory.js';
