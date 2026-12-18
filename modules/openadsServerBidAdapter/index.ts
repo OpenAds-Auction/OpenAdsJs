@@ -84,7 +84,7 @@ type Endpoint = string | {
   noP1Consent: string;
 };
 
-type S2SConfig = {
+export type S2SConfig = {
   /**
    * Your OpenAds Server account ID. This is obtained from whoever’s hosting your OpenAds Server.
    */
@@ -182,6 +182,13 @@ type S2SConfig = {
    * If true, exclude ad units that have no bidders defined.
    */
   filterBidderlessCalls?: boolean;
+  /**
+   * Bidders routed through this Prebid Server instance whose deal metadata (`bid.meta.deal`) is trusted when ranking:
+   * their desirability starts from `meta.deal.priorityAdjustedCpm` instead of `cpm`.
+   * Trusted bidders must be listed explicitly; there is no option to trust every bidder on the instance.
+   * The listed bidders in each request are also sent to Prebid Server as `ext.openads.as.apb`, with `ext.openads.as.ap: true`.
+   */
+  allowPriorityBids?: BidderCode[];
 };
 
 export const s2sDefaultConfig: Partial<S2SConfig> = {
