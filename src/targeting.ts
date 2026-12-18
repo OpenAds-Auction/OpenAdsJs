@@ -16,13 +16,20 @@ import {
   logInfo,
   logMessage,
   logWarn,
+  sortByHighestCpm,
+  timestamp,
   uniques,
 } from './utils.js';
 import {
+  dealsFirst,
   getHighestCpm,
   getHighestDesirability,
   getOldestHighestCpmBid,
-  highestDesirabilityFirst
+  highestDesirabilityFirst,
+  priorityCompare,
+  reverseCompare,
+  tiebreakCompare,
+  minimum
 } from './utils/reducers.js';
 import type { Bid } from './bidfactory.ts';
 import type { AdUnitCode, ByAdUnit, Identifier } from './types/common.d.ts';
@@ -64,7 +71,7 @@ export const getHighestCpmBidsFromBidPool = hook('sync', function(bidsReceived, 
       // if adUnitBidLimit is set, pass top N number bids
       const bidLimit = typeof adUnitBidLimit === 'object' ? adUnitBidLimit[bucketKey] : adUnitBidLimit;
       if (bidLimit) {
-        bucketBids = dealPrioritization ? bucketBids.sort(sortByDealAndPriceBucketOrDesirability(true)) : bucketBids.sort(winSorter);
+        bucketBids = dealPrioritization ? bucketBids.sort(sortByDealAndPriceBucketOrDesirability(winSorter)) : bucketBids.sort(winSorter);
         bids.push(...bucketBids.slice(0, bidLimit));
       } else {
         bucketBids = bucketBids.sort(winSorter);
@@ -99,23 +106,8 @@ export const getHighestCpmBidsFromBidPool = hook('sync', function(bidsReceived, 
  *    "oa_pb": "2"
  *  }]
  */
-export function sortByDealAndPriceBucketOrDesirability(useDesirability = false) {
-  return function(a, b) {
-    if (a.adserverTargeting.oa_deal !== undefined && b.adserverTargeting.oa_deal === undefined) {
-      return -1;
-    }
-
-    if ((a.adserverTargeting.oa_deal === undefined && b.adserverTargeting.oa_deal !== undefined)) {
-      return 1;
-    }
-
-    // assuming both values either have a deal or don't have a deal - sort by the oa_pb param
-    if (useDesirability) {
-      return highestDesirabilityFirst(a, b);
-    }
-
-    return b.adserverTargeting.oa_pb - a.adserverTargeting.oa_pb;
-  };
+export function sortByDealAndPriceBucketOrDesirability(fallback = sortByHighestCpm) {
+  return tiebreakCompare(reverseCompare(priorityCompare), dealsFirst, fallback);
 }
 
 /**
@@ -633,6 +625,7 @@ export function newTargeting(auctionManager) {
     const targetingMap = Object.keys(targetingCopy).map(adUnitCode => {
       return {
         adUnitCode,
+        cpm: targetingCopy[adUnitCode].oa_pb,
         adserverTargeting: targetingCopy[adUnitCode]
       };
     }).sort(sortByDealAndPriceBucketOrDesirability());
