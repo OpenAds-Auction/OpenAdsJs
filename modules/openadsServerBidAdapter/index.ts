@@ -157,6 +157,10 @@ export type S2SConfig = {
    * Configures the default TTL in the OpenAds Server adapter to use when OpenAds Server does not return a bid TTL.
    * Defaults to 60.
    */
+  defaultTtl?: number;
+  /**
+   * @deprecated use defaultTtl
+   */
   defaultTTL?: number;
   /**
    * Arguments will be added to resulting OpenRTB payload to OpenAds Server in every impression object at request.imp[].ext.BIDDER
