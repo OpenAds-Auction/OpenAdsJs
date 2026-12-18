@@ -580,7 +580,7 @@ describe('secureCreatives', () => {
         width: 300,
         height: 250,
       });
-      slots[1].setTargeting('hb_adid', []);
+      slots[1].setTargeting('oa_adid', []);
       document.getElementById.resetHistory();
 
       resizeRemoteCreative({
@@ -593,7 +593,7 @@ describe('secureCreatives', () => {
     });
 
     it('should find GPT slots that were not set up with setTargeting', () => {
-      slots[0].setTargeting('hb_adid', ['adId']);
+      slots[0].setTargeting('oa_adid', ['adId']);
       resizeRemoteCreative({
         adId: 'adId',
         width: 300,

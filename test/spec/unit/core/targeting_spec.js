@@ -1809,16 +1809,16 @@ describe('targeting tests', function () {
           bidderCode: 'rubicon',
           bidder: 'rubicon',
           adserverTargeting: {
-            hb_pb: '2.00',
-            hb_bidder: 'rubicon',
-            hb_adid_custom: 'not-an-ad-id',
+            oa_pb: '2.00',
+            oa_bidder: 'rubicon',
+            oa_adid_custom: 'not-an-ad-id',
             foobar: 'winner'
           },
           ...overrides
         });
       }
 
-      it('records bid.adId and ignores custom targeting values under hb_adid-prefixed keys', () => {
+      it('records bid.adId and ignores custom targeting values under oa_adid-prefixed keys', () => {
         sandbox.stub(auctionManager, 'getBidsReceived').returns([winningBid()]);
         targetingInstance.setTargetingForGPT(adUnitCode);
         expect(slotHasTargetedAdId(slot, 'win-ad')).to.equal(true);
@@ -1846,7 +1846,7 @@ describe('targeting tests', function () {
             adId: 'ad-a',
             adserverTargeting: {
               foobar: 'custom-a',
-              hb_adid_custom: 'ad-b'
+              oa_adid_custom: 'ad-b'
             }
           }),
           winningBid({
@@ -1857,9 +1857,9 @@ describe('targeting tests', function () {
             cpm: 1.5,
             adserverTargeting: {
               foobar: 'custom-b',
-              hb_adid_custom: 'ad-a',
-              hb_bidder: 'appnexus',
-              hb_pb: '1.50'
+              oa_adid_custom: 'ad-a',
+              oa_bidder: 'appnexus',
+              oa_pb: '1.50'
             }
           })
         ]);
@@ -1886,9 +1886,9 @@ describe('targeting tests', function () {
             bidderCode: 'appnexus',
             bidder: 'appnexus',
             adserverTargeting: {
-              hb_pb: '0.10',
-              hb_bidder: 'appnexus',
-              hb_adid: 'lose-ad',
+              oa_pb: '0.10',
+              oa_bidder: 'appnexus',
+              oa_adid: 'lose-ad',
               foobar: 'loser'
             }
           })
@@ -1910,9 +1910,9 @@ describe('targeting tests', function () {
             bidderCode: 'appnexus',
             bidder: 'appnexus',
             adserverTargeting: {
-              hb_pb: '0.10',
-              hb_bidder: 'appnexus',
-              hb_adid: 'lose-ad'
+              oa_pb: '0.10',
+              oa_bidder: 'appnexus',
+              oa_adid: 'lose-ad'
             }
           })
         ]);
@@ -1921,7 +1921,7 @@ describe('targeting tests', function () {
         expect(slotHasTargetedAdId(slot, 'lose-ad')).to.equal(true);
       });
 
-      it('resets GPT targeting on BID_WON using bid.adId even when hb_adid was not in targeting', () => {
+      it('resets GPT targeting on BID_WON using bid.adId even when oa_adid was not in targeting', () => {
         sandbox.stub(auctionManager, 'getBidsReceived').returns([winningBid()]);
         targetingInstance.setTargetingForGPT(adUnitCode);
         const presetStub = sandbox.stub(targetingInstance, 'presetGPTTargeting');
@@ -1943,9 +1943,9 @@ describe('targeting tests', function () {
             bidderCode: 'appnexus',
             bidder: 'appnexus',
             adserverTargeting: {
-              hb_pb: '0.50',
-              hb_bidder: 'appnexus',
-              hb_adid: ''
+              oa_pb: '0.50',
+              oa_bidder: 'appnexus',
+              oa_adid: ''
             }
           }),
           mkBid({
@@ -1956,8 +1956,8 @@ describe('targeting tests', function () {
             bidderCode: 'openx',
             bidder: 'openx',
             adserverTargeting: {
-              hb_pb: '0.10',
-              hb_bidder: 'openx'
+              oa_pb: '0.10',
+              oa_bidder: 'openx'
             }
           })
         ]);
@@ -1967,7 +1967,7 @@ describe('targeting tests', function () {
         expect(slotHasTargetedAdId(slot, null)).to.equal(false);
       });
 
-      it('records a winning bid.adId even when sendStandardTargeting is false and hb_adid is excluded from GPT targeting', () => {
+      it('records a winning bid.adId even when sendStandardTargeting is false and oa_adid is excluded from GPT targeting', () => {
         sandbox.stub(auctionManager, 'getBidsReceived').returns([
           winningBid({ sendStandardTargeting: false })
         ]);
