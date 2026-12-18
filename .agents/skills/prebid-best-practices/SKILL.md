@@ -29,7 +29,7 @@ auction tested, not a compliance certification.
    to the JSON string `"{}"`. Use its `installedModules`, `config`, and
    `latestAuction` to select an instance and auction. Then call `auctions` with
    JSON-stringified params such as
-   `{"instance":"pbjs","auctionId":"<auction-id>"}`. Include another
+   `{"instance":"oajs","auctionId":"<auction-id>"}`. Include another
    auction when lazy-loaded units or refreshes differ. Use `events` only if
    timing or missing auctions need explanation.
 4. If no eligible bid requests exist, report GPID and active-floor checks as

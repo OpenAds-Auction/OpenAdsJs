@@ -31,7 +31,7 @@ gulp build --modules=userId,sevioIdSystem,consentManagementTcf,tcfControl
 # Configuration
 
 ```javascript
-pbjs.setConfig({
+oajs.setConfig({
     userSync: {
         userIds: [{
             name: 'sevioId',
@@ -66,7 +66,7 @@ pbjs.setConfig({
 
 The hash is sent only when a request is made (see the Description), not on every page view. When the
 hash becomes known after an ID is already stored, for example after the user logs in, update the
-config and call `pbjs.refreshUserIds({ submoduleNames: ['sevioId'] })` to send it right away. The
+config and call `oajs.refreshUserIds({ submoduleNames: ['sevioId'] })` to send it right away. The
 Identity service matches hashes exactly, so normalise the address the same way on every site (for
 example trimmed and lowercased) before hashing it. The hash is never stored by the submodule.
 
@@ -86,7 +86,7 @@ To block these syncs, set `userSync.syncEnabled: false` (which blocks every user
 `allowActivities` module and deny `syncUser` for this submodule only:
 
 ```javascript
-pbjs.setConfig({
+oajs.setConfig({
     allowActivities: {
         syncUser: {
             rules: [{
