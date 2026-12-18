@@ -248,9 +248,9 @@ Behavior when unavailable: may be returned as an empty array.
 
 ## GAM Targeting:
 
-For viewability, the Mobian RTD module requests and stores the per-ad-unit result during `getBidRequestData`. During `AUCTION_END`, it returns the result through the RTD `getTargetingData` interface as ad-server targeting data. Prebid then applies those values through its normal targeting flow when `pbjs.setTargetingForGPTAsync()` is called. See [Waiting for targeting data](#waiting-for-targeting-data) to make the values available for the current auction.
+For viewability, the Mobian RTD module requests and stores the per-ad-unit result during `getBidRequestData`. During `AUCTION_END`, it returns the result through the RTD `getTargetingData` interface as ad-server targeting data. Prebid then applies those values through its normal targeting flow when `oajs.setTargetingForGPTAsync()` is called. See [Waiting for targeting data](#waiting-for-targeting-data) to make the values available for the current auction.
 
-"key" and "value" will be replaced with the various classifications as described in the previous section. The publisher should call `pbjs.setTargetingForGPTAsync()` after the relevant GPT slots have been defined and before the ad request is made, which enables the keys and values to be used for targeting or blocking in GAM.
+"key" and "value" will be replaced with the various classifications as described in the previous section. The publisher should call `oajs.setTargetingForGPTAsync()` after the relevant GPT slots have been defined and before the ad request is made, which enables the keys and values to be used for targeting or blocking in GAM.
 
 For more details on how to set up key-value pairs in GAM, please see this documentation from Google: https://support.google.com/admanager/answer/9796369
 
