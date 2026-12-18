@@ -732,8 +732,8 @@ describe('targeting tests', function () {
         bid4.houseBid = true;
         bid4.priority = DEFAULT_PRIORITY;
         const targeting = targetingInstance.getAllTargeting(['/123456/header-bid-tag-0']);
-        expect(targeting['/123456/header-bid-tag-0']['hb_bidder']).to.equal('appnexus');
-        expect(targeting['/123456/header-bid-tag-0']['hb_pb']).to.equal('0.0');
+        expect(targeting['/123456/header-bid-tag-0']['oa_bidder']).to.equal('appnexus');
+        expect(targeting['/123456/header-bid-tag-0']['oa_pb']).to.equal('0.0');
       });
 
       it('a 0 cpm house bid should not win over ordinary demand', function () {
@@ -744,10 +744,10 @@ describe('targeting tests', function () {
         other.adId = 'other';
         other.cpm = 0.01;
         other.priority = DEFAULT_PRIORITY;
-        other.adserverTargeting = { hb_pb: '0.01', hb_adid: 'other', hb_bidder: 'rubicon' };
+        other.adserverTargeting = { oa_pb: '0.01', oa_adid: 'other', oa_bidder: 'rubicon' };
         bidsReceived = [bid4, other];
         const targeting = targetingInstance.getAllTargeting(['/123456/header-bid-tag-0']);
-        expect(targeting['/123456/header-bid-tag-0']['hb_bidder']).to.equal('rubicon');
+        expect(targeting['/123456/header-bid-tag-0']['oa_bidder']).to.equal('rubicon');
       });
     });
 
