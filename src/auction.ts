@@ -173,7 +173,7 @@ export interface AuctionOptionsConfig {
    * whatever else the page is doing.
    *
    * Defaults to `'observer'`, or to `'boundingBox'` when main thread yielding is turned off with
-   * `pbjs.yield = false`.
+   * `oajs.yield = false`.
    */
   viewabilityMeasurement?: 'observer' | 'boundingBox';
 

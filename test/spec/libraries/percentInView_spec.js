@@ -331,27 +331,27 @@ describe('percentInView', () => {
       return getIntersection.called;
     }
 
-    it('uses the observer when neither it nor pbjs.yield is set', () => {
+    it('uses the observer when neither it nor oajs.yield is set', () => {
       expect(usesObserver()).to.be.true;
     });
 
-    it('is taken from pbjs.yield when unset', () => {
+    it('is taken from oajs.yield when unset', () => {
       getGlobal().yield = false;
       expect(usesObserver()).to.be.false;
     });
 
-    it('uses the observer when pbjs.yield is explicitly true', () => {
+    it('uses the observer when oajs.yield is explicitly true', () => {
       getGlobal().yield = true;
       expect(usesObserver()).to.be.true;
     });
 
-    it('overrides pbjs.yield when set to observer', () => {
+    it('overrides oajs.yield when set to observer', () => {
       getGlobal().yield = false;
       config.setConfig({ auctionOptions: { viewabilityMeasurement: 'observer' } });
       expect(usesObserver()).to.be.true;
     });
 
-    it('overrides pbjs.yield when set to boundingBox', () => {
+    it('overrides oajs.yield when set to boundingBox', () => {
       getGlobal().yield = true;
       config.setConfig({ auctionOptions: { viewabilityMeasurement: 'boundingBox' } });
       expect(usesObserver()).to.be.false;
