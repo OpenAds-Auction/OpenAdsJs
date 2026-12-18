@@ -99,7 +99,12 @@ function isModuleDirectory(filePath) {
   } catch (error) {}
 }
 
+function getParentModule(module) {
+  return Object.entries(submodules).find(([, children]) => children.includes(module))?.[0];
+}
+
 module.exports = {
+  getParentModule,
   getSourceFolders() {
     return SOURCE_FOLDERS
   },
