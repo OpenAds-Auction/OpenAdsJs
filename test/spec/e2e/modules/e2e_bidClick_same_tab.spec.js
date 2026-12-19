@@ -15,7 +15,7 @@ describe('Prebid.js bidClick on a same-tab creative click', function () {
     const run = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     await topFrame();
     await browser.url(testPageURL(`bid_click_same_tab.html?pbjs_debug=true&run=${run}`));
-    // the creative is rendered by pbjs.renderAd into #ad-frame, in a nested srcdoc iframe
+    // the creative is rendered by oajs.renderAd into #ad-frame, in a nested srcdoc iframe
     await switchFrames('#ad-frame', 'iframe[srcdoc]');
     const link = await $('#click-me');
     await link.waitForExist({ timeout: 10000 });
