@@ -67,7 +67,7 @@ describe('Creative renderer - display', () => {
     listeners.load();
     const link = { closest: () => ({ href: 'https://example.com' }) };
     listeners.click({ isTrusted: true, target: link });
-    sinon.assert.calledWith(sendMessage, 'Prebid Event', { event: 'bidClick', method: 'creativeClick' });
+    sinon.assert.calledWith(sendMessage, 'OpenAds Event', { event: 'bidClick', method: 'creativeClick' });
     sendMessage.resetHistory();
     listeners.click({ isTrusted: false, target: link });
     listeners.click({ isTrusted: true, target: { closest: () => null } });
