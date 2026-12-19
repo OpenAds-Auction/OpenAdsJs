@@ -8,11 +8,11 @@ const EXPECTED_TARGETING_KEYS = {
   oa_format: 'video',
   oa_size: '640x480',
   oa_pb: '10.00',
-  oa_bidder: 'appnexus',
-  oa_format_appnexus: 'video',
-  oa_size_appnexus: '640x480',
-  oa_pb_appnexus: '10.00',
-  oa_bidder_appnexus: 'appnexus'
+  oa_bidder: 'msft',
+  oa_format_msft: 'video',
+  oa_size_msft: '640x480',
+  oa_pb_msft: '10.00',
+  oa_bidder_msft: 'msft'
 };
 
 setupTest({
@@ -27,7 +27,7 @@ setupTest({
     const targetingKeys = result['video_ad_unit_2'];
     expect(targetingKeys).to.include(EXPECTED_TARGETING_KEYS);
     expect(targetingKeys.oa_adid).to.be.a('string');
-    expect(targetingKeys.oa_adid_appnexus).to.be.a('string');
+    expect(targetingKeys.oa_adid_msft).to.be.a('string');
   });
 
   it('should render the video ad on the page', async function() {
