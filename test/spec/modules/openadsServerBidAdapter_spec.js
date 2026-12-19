@@ -4313,11 +4313,11 @@ describe('S2S Adapter', function () {
           expect(body.site.keywords, endpoint).to.not.exist;
           expect(body.user.yob, endpoint).to.not.exist;
         });
-        expect(requestTo(ENDPOINT_A)[1].ext.prebid.bidderconfig).to.eql([{
+        expect(requestTo(ENDPOINT_A)[1].ext.openads.bidderconfig).to.eql([{
           bidders: [ALIAS],
           config: { ortb2: { source: { ext: { schain: SCHAIN } }, site: { keywords: 'alias-only' }, user: { yob: 1984 } } }
         }]);
-        expect(requestTo(ENDPOINT_B)[1].ext.prebid.bidderconfig).to.not.exist;
+        expect(requestTo(ENDPOINT_B)[1].ext.openads.bidderconfig).to.not.exist;
       });
 
       it('redacts each server\'s request under that server\'s own activity controls', () => {
@@ -4332,21 +4332,21 @@ describe('S2S Adapter', function () {
       });
     });
 
-    describe('ext.prebid and events', () => {
+    describe('ext.openads and events', () => {
       beforeEach(runAuction);
 
-      it('does not list another server\'s bidders in ext.prebid', () => {
+      it('does not list another server\'s bidders in ext.openads', () => {
         const [, body] = requestTo(ENDPOINT_B);
-        expect(Object.keys(body.ext.prebid.page_view_ids)).to.eql(['appnexus']);
-        expect(body.ext.prebid.aliases).to.not.exist;
-        expect(body.ext.prebid.schains).to.not.exist;
+        expect(Object.keys(body.ext.openads.page_view_ids)).to.eql(['appnexus']);
+        expect(body.ext.openads.aliases).to.not.exist;
+        expect(body.ext.openads.schains).to.not.exist;
       });
 
-      it('still sends each server its own bidders in ext.prebid', () => {
+      it('still sends each server its own bidders in ext.openads', () => {
         const [, body] = requestTo(ENDPOINT_A);
-        expect(Object.keys(body.ext.prebid.page_view_ids)).to.eql([ALIAS]);
-        expect(body.ext.prebid.aliases).to.eql({ [ALIAS]: 'rubicon' });
-        expect(body.ext.prebid.schains).to.eql([{ bidders: [ALIAS], schain: SCHAIN }]);
+        expect(Object.keys(body.ext.openads.page_view_ids)).to.eql([ALIAS]);
+        expect(body.ext.openads.aliases).to.eql({ [ALIAS]: 'rubicon' });
+        expect(body.ext.openads.schains).to.eql([{ bidders: [ALIAS], schain: SCHAIN }]);
       });
 
       it('emits BIDDER_DONE only for the bidders of the server that responded', () => {

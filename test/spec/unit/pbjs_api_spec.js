@@ -1050,7 +1050,7 @@ describe('Unit: Prebid Module', function () {
       var slots = createSlotArrayScenario2();
       window.googletag.pubads().setSlots(slots);
       slots.forEach(function(slot) {
-        slot.setTargeting('hb_pb', 'stale');
+        slot.setTargeting('oa_pb', 'stale');
       });
 
       pbjs.setTargetingForGPTAsync([config.adUnitCodes[0]]);
