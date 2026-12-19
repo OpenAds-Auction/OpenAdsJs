@@ -2,7 +2,7 @@
   "chrome": {
     "name": "Chrome",
     "runner": {
-      "runsOn": "ubuntu-latest",
+      "runsOn": "ubuntu-24.04",
       "wdio": "chrome"
     },
     "browserstack": {
@@ -15,7 +15,7 @@
   "firefox": {
     "name": "Firefox",
     "runner": {
-      "runsOn": "ubuntu-latest",
+      "runsOn": "ubuntu-24.04",
       "wdio": "firefox",
       "vitest": {
         "browser": "firefox",
@@ -68,7 +68,7 @@
   "chrome_113": {
     "name": "Chrome 113",
     "runner": {
-      "runsOn": "ubuntu-latest",
+      "runsOn": "ubuntu-24.04",
       "vitest": {
         "chromeVersion": "113.0.5672.0",
         "shards": 1
