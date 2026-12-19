@@ -85,8 +85,8 @@ describe('permutiveRtdProvider', function () {
       const idKey = 'permutive-oajs-id';
 
       beforeEach(function () {
-        // compute expiryTime fresh for each test, rather than once at suite
-        // registration time, so it can't lapse before this test actually runs
+        // set the expiry when each test runs, not when the suite is defined: earlier specs in the same run can
+        // take longer than its lifetime, so the stored id would already have expired
         const idPayload = { providers: { id5id: { userId: 'abc', expiryTime: Date.now() + 10000 } } };
         permutiveIdStorage.setDataInLocalStorage(idKey, JSON.stringify(idPayload));
       });
