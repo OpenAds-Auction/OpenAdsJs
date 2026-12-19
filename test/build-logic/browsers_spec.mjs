@@ -57,7 +57,7 @@ describe('browserstackTargets', () => {
 
   it('runs only the secure-context specs on safari_16', () => {
     const [{ files }] = helpers.browserstackTargets(['safari_16']);
-    expect(files).to.include('test/spec/modules/byDataAnalyticsAdapter_spec.js');
+    expect(files).to.include('test/spec/modules/uid2IdSystem_spec.js');
     expect(files).to.not.include('test/spec/modules/appnexusBidAdapter_spec.js');
   });
 
@@ -114,7 +114,7 @@ describe('CI browser matrices', () => {
 
   it('finds the spec files whose source matches', () => {
     const files = matrices.specsMatching('isSecureContext|\\bsubtle\\b');
-    expect(files).to.include('test/spec/modules/encypherRtdProvider_spec.js');
+    expect(files).to.include('test/spec/modules/uid2IdSystem_spec.js');
     expect(files.every(f => /^test\/spec\/.*_spec\.js$/.test(f))).to.equal(true);
   });
 });

@@ -105,22 +105,22 @@ The examples below build this entry file:
 
 ```javascript
 // src/index.js
-import pbjs from 'prebid.js';
+import oajs from 'openads.js';
 
 // bid adapters
-import 'prebid.js/modules/appnexusBidAdapter';
-import 'prebid.js/modules/rubiconBidAdapter';
+import 'openads.js/modules/appnexusBidAdapter';
+import 'openads.js/modules/rubiconBidAdapter';
 
 // other modules
-import 'prebid.js/modules/consentManagementTcf';
-import 'prebid.js/modules/tcfControl';
-import 'prebid.js/modules/priceFloors';
+import 'openads.js/modules/consentManagementTcf';
+import 'openads.js/modules/tcfControl';
+import 'openads.js/modules/priceFloors';
 
 // submodules need their parent module, which you must import yourself
-import 'prebid.js/modules/userId';
-import 'prebid.js/modules/sharedIdSystem';
+import 'openads.js/modules/userId';
+import 'openads.js/modules/sharedIdSystem';
 
-pbjs.processQueue();
+oajs.processQueue();
 ```
 
 Unlike `gulp build`, importing a submodule does not pull in its parent: `sharedIdSystem` does nothing without `userId`, and the same goes for
@@ -132,7 +132,7 @@ RTD providers (`rtdModule`), first party data submodules (`fpdModule`) and video
 A webpack project that compiles its own code with [SWC](https://swc.rs/):
 
 ```bash
-npm install prebid.js
+npm install openads.js
 npm install --save-dev webpack webpack-cli @swc/core swc-loader
 ```
 
@@ -147,7 +147,7 @@ module.exports = {
       {
         test: /\.m?js$/,
         // Prebid's npm files are already compiled; running them through SWC again only makes the bundle larger
-        exclude: /node_modules[\\/]prebid\.js[\\/]/,
+        exclude: /node_modules[\\/]openads\.js[\\/]/,
         use: {
           loader: 'swc-loader',
           options: {
@@ -166,24 +166,24 @@ Notes:
   so SWC also compiles Prebid; expect a somewhat larger bundle.
 - If your `package.json` has `"type": "commonjs"` (the default of recent `npm init`) and your own source files use `import`, add `type: 'javascript/auto'`
   to the rule, or webpack will reject them.
-- To set [build options](#customize-options) such as `globalVarName`, add `prebid.js/customize/webpackLoader` as described in [Customize build options](customize/README.md).
+- To set [build options](#customize-options) such as `globalVarName`, add `openads.js/customize/webpackLoader` as described in [Customize build options](customize/README.md).
 
 #### Bun
 
 [Bun](https://bun.sh/)'s bundler needs no configuration to build the entry file above:
 
 ```bash
-bun add prebid.js
+bun add openads.js
 bun build ./src/index.js --outfile=dist/bundle.js --minify --target=browser
 ```
 
 To set [build options](#customize-options), use `Bun.build` with a plugin that serves Prebid's build options module, using the
-helper from `prebid.js/customize/virtualBuildOptions.mjs`:
+helper from `openads.js/customize/virtualBuildOptions.mjs`:
 
 ```javascript
 // build.mjs - run with `bun build.mjs`
 import path from 'node:path';
-import { getBuildOptionsVirtualModuleId, renderBuildOptionsVirtualModule } from 'prebid.js/customize/virtualBuildOptions.mjs';
+import { getBuildOptionsVirtualModuleId, renderBuildOptionsVirtualModule } from 'openads.js/customize/virtualBuildOptions.mjs';
 
 const buildOptionsModule = path.normalize(getBuildOptionsVirtualModuleId());
 

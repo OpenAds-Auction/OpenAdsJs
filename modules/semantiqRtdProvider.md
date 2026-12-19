@@ -66,7 +66,7 @@ site: {
 The module also adds IAB category ids to `site.cat` when you set `site.cattax` to `6` or `7` in your first party data. Without it, `site.cat` is left alone. The module never sets `site.cattax` itself, because it also defines the taxonomy of `site.sectioncat` and `site.pagecat`.
 
 ```js
-pbjs.setConfig({
+oajs.setConfig({
   ortb2: {
     site: {
       cattax: 7,
