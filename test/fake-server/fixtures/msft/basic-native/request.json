@@ -7,7 +7,6 @@
         {
           "ext": {
             "tid": "ua7ae1d41-80d7-4d90-8ee1-96cb40bfe804",
-            "tidSource": "pbjs",
             "appnexus": {
               "placement_id": 13232354,
               "allow_smaller_sizes": true
@@ -23,7 +22,6 @@
         {
           "ext": {
             "tid": "u36733076-9e23-410d-96c5-81b91914041b",
-            "tidSource": "pbjs",
             "appnexus": {
               "placement_id": 13232354,
               "allow_smaller_sizes": true

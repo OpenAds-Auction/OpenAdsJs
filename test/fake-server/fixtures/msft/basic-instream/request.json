@@ -16,7 +16,6 @@
           },
           "ext": {
             "tid": "u40679a11-7698-4914-b395-91abc56b179c",
-            "tidSource": "pbjs",
             "appnexus": {
               "require_asset_url": true,
               "placement_id": 13232361

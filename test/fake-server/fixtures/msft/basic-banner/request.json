@@ -7,7 +7,6 @@
         {
           "ext": {
             "tid": "u7736ca51-e2dc-4a7b-8c34-ec9203ce4aa6",
-            "tidSource": "pbjs",
             "appnexus": {
               "placement_id": 13144370
             }
@@ -33,7 +32,6 @@
         {
           "ext": {
             "tid": "ue8a6ceea-71e4-432f-92b3-3f3e369fafe4",
-            "tidSource": "pbjs",
             "appnexus": {
               "placement_id": 13144370
             }
