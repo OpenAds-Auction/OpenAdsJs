@@ -5,14 +5,14 @@ const TEST_PAGE_URL = testPageURL('multiple_bidders.html?pbjs_debug=true');
 const CREATIVE_BANNER_CSS_SELECTOR = 'iframe[id="google_ads_iframe_/92296675/prebid_multiformat_test_0"]';
 
 const EXPECTED_TARGETING_KEYS = {
-  oa_pb_adasta: '10.00',
+  oa_pb_msftalias: '10.00',
   oa_format: 'native',
   oa_size: '0x0',
-  oa_bidder_adasta: 'adasta',
+  oa_bidder_msftalias: 'msftalias',
   oa_pb: '10.00',
-  oa_bidder: 'adasta',
-  oa_format_adasta: 'native',
-  oa_size_adasta: '0x0'
+  oa_bidder: 'msftalias',
+  oa_format_msftalias: 'native',
+  oa_size_msftalias: '0x0'
 };
 
 setupTest({
