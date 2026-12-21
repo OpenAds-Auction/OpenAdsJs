@@ -691,7 +691,7 @@ describe('safeRendering', () => {
       });
 
       function receive(ports, adId = bid.adId) {
-        port.onmessage({ data: JSON.stringify({ message: 'Prebid Request', adId }), ports });
+        port.onmessage({ data: JSON.stringify({ message: 'OpenAds Request', adId }), ports });
       }
 
       it('uses a transferred reply port for each request', () => {
