@@ -37,7 +37,7 @@ jobs:
         # The variant is whatever tree the precompile step leaves in dist/src ("all-features-disabled"
         # precompiles with every feature flag but logging off). Coverage comes from the default variant.
         variant: ${{ fromJSON(inputs.coverage-only && '["default"]' || '["default", "all-features-disabled"]') }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     # Base coverage is informational: a base commit that can't produce it (one from before Vitest) leaves
     # the coverage output empty instead of failing the run, and test.yml then skips the comparison.
@@ -94,7 +94,7 @@ jobs:
     needs: [chromium]
     if: ${{ !cancelled() }}
     continue-on-error: ${{ inputs.coverage-only }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     outputs:
       artifact: ${{ steps.name.outputs.artifact }}
     steps:

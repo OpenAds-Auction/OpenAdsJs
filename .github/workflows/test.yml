@@ -21,7 +21,7 @@ jobs:
   checkout:
     name: "Check out source and install dependencies"
     timeout-minutes: 2
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     outputs:
       ref: ${{ steps.info.outputs.ref }}
       commit: ${{ steps.info.outputs.commit }}
@@ -85,7 +85,7 @@ jobs:
   lint:
     name: "Run linter"
     needs: checkout
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -133,7 +133,7 @@ jobs:
   setup-es5:
     name: "Define ES5 testing strategy"
     needs: [checkout]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     outputs:
       sessions: ${{ fromJSON(steps.define.outputs.result).sessions }}
     steps:
@@ -180,7 +180,7 @@ jobs:
       # whether there is base coverage to compare with: cached, or computable on the base commit
       available: ${{ steps.restore.outputs.cache-hit == 'true' || steps.base.outputs.vitest == 'true' }}
       needs-base-coverage: ${{ steps.restore.outputs.cache-hit != 'true' && steps.base.outputs.vitest == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       # A base commit from before Vitest (as for the PR that brings it to master) has nothing to compute base
       # coverage with: don't start jobs that can only fail, and skip the comparison.
@@ -228,7 +228,7 @@ jobs:
     name: Save base branch coverage
     needs: [checkout, base-coverage-check, base-coverage-compute]
     if: ${{ needs.base-coverage-check.outputs.needs-base-coverage == 'true' && needs.base-coverage-compute.outputs.coverage }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -253,7 +253,7 @@ jobs:
     # the browsers that run without instrumentation. The output is only set once every chunk's coverage was
     # combined, so a non-empty value is exactly the condition under which there is something to report.
     if: always() && needs.vitest.outputs.coverage
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       # the PR head: diffing the default merge ref against the base would include the base branch's later changes
       - name: Checkout

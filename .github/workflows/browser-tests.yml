@@ -24,7 +24,7 @@ jobs:
   setup:
     needs: build
     name: "Define testing strategy"
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     outputs:
       e2eBrowsers: ${{ toJSON(fromJSON(steps.define.outputs.result).e2eBrowsers) }}
     steps:
