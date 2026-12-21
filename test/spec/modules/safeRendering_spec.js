@@ -508,7 +508,7 @@ describe('safeRendering', () => {
         }).forEach(([t, replaceExpiredBid]) => {
           it(`renders the replacement returned ${t}, and handles its messages over the port`, async () => {
             rendererSrc = `window.render = function(_, {sendMessage}) {
-              sendMessage('Prebid Event', { event: 'browserIntervention', intervention: { type: 'test' } });
+              sendMessage('OpenAds Event', { event: 'browserIntervention', intervention: { type: 'test' } });
             }`;
             config.setConfig({ auctionOptions: { replaceExpiredBid } });
             await render();

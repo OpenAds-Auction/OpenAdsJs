@@ -628,7 +628,7 @@ describe('secureCreatives', () => {
 
       it('should reply to the render request with the replacement, under the requested adId', () => {
         sandbox.stub(creativeRenderers, 'getCreativeRendererSource').callsFake((bid) => `${bid.adId}-renderer`);
-        return sendMessage({ message: 'Prebid Request' }).then((ev) => {
+        return sendMessage({ message: 'OpenAds Request' }).then((ev) => {
           sinon.assert.calledOnce(ev.source.postMessage);
           sinon.assert.match(JSON.parse(ev.source.postMessage.args[0][0]), {
             adId: bidId,
@@ -643,7 +643,7 @@ describe('secureCreatives', () => {
 
       it('should wait for a replacement returned as a promise before replying', () => {
         configObj.setConfig({ auctionOptions: { replaceExpiredBid: () => new Promise((resolve) => setTimeout(() => resolve(replacement))) } });
-        return sendMessage({ message: 'Prebid Request' }).then((ev) => {
+        return sendMessage({ message: 'OpenAds Request' }).then((ev) => {
           sinon.assert.calledOnce(ev.source.postMessage);
           sinon.assert.match(JSON.parse(ev.source.postMessage.args[0][0]), {
             adId: bidId,
@@ -653,8 +653,8 @@ describe('secureCreatives', () => {
       });
 
       it('should attribute later events from the creative to the replacement', () => {
-        return sendMessage({ message: 'Prebid Request' }).then(() => sendMessage({
-          message: 'Prebid Event',
+        return sendMessage({ message: 'OpenAds Request' }).then(() => sendMessage({
+          message: 'OpenAds Event',
           event: EVENTS.AD_RENDER_SUCCEEDED
         })).then(() => {
           sinon.assert.calledWith(stubEmit, EVENTS.AD_RENDER_SUCCEEDED, sinon.match({
@@ -667,8 +667,8 @@ describe('secureCreatives', () => {
 
       if (FEATURES.NATIVE) {
         it('should fire the native trackers of the replacement', () => {
-          return sendMessage({ message: 'Prebid Request' }).then(() => sendMessage({
-            message: 'Prebid Native',
+          return sendMessage({ message: 'OpenAds Request' }).then(() => sendMessage({
+            message: 'OpenAds Native',
             action: 'click'
           })).then(() => {
             sinon.assert.calledWith(stubFireNativeTrackers, sinon.match({ action: 'click' }), replacement);
@@ -677,7 +677,7 @@ describe('secureCreatives', () => {
         });
 
         it('should replace the bid when a legacy native template asks for its assets', () => {
-          return sendMessage({ message: 'Prebid Native', action: 'allAssetRequest' }).then(() => {
+          return sendMessage({ message: 'OpenAds Native', action: 'allAssetRequest' }).then(() => {
             sinon.assert.calledWith(stubGetAllAssetsMessage, sinon.match({ action: 'allAssetRequest' }), replacement);
             sinon.assert.calledWith(stubEmit, EVENTS.BID_WON, replacement);
             sinon.assert.neverCalledWith(stubEmit, EVENTS.BID_WON, adResponse);
@@ -686,7 +686,7 @@ describe('secureCreatives', () => {
       }
 
       it('should not replace the bid on messages that do not start rendering', () => {
-        return sendMessage({ message: 'Prebid Event', event: EVENTS.AD_RENDER_SUCCEEDED }).then(() => {
+        return sendMessage({ message: 'OpenAds Event', event: EVENTS.AD_RENDER_SUCCEEDED }).then(() => {
           sinon.assert.neverCalledWith(stubEmit, EVENTS.EXPIRED_RENDER);
         });
       });
