@@ -1,6 +1,6 @@
 {
   "name": "openads.js",
-  "version": "11.50.0",
+  "version": "11.51.0",
   "oaVersion": "1.22.0",
   "description": "Header Bidding Management Library",
   "main": "dist/src/src/prebid.public.js",
@@ -166,7 +166,6 @@
   },
   "dependencies": {
     "@babel/runtime": "^8.0.5",
-    "crypto-js": "^4.2.0",
     "dlv": "^1.1.3",
     "dset": "^3.1.4",
     "fun-hooks": "^1.1.0",

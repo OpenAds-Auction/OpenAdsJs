@@ -1,0 +1,63 @@
+<!--
+  Adserver-less example using renderBid.
+-->
+<html>
+
+<head>
+    <script async src="../../build/dev/openads.js"></script>
+    <script>
+      var PREBID_TIMEOUT = 1000;
+
+      var adUnits = [{
+        code: 'div-1',
+        mediaTypes: {
+          banner: {
+            sizes: [[300, 250]],
+          }
+        },
+
+        bids: [{
+          bidder: 'appnexus',
+          params: {
+            placementId: 13144370
+          }
+        }]
+
+      }];
+
+      var oajs = oajs || {};
+      oajs.que = oajs.que || [];
+
+    </script>
+
+    <script>
+      oajs.que.push(function () {
+        oajs.addAdUnits(adUnits);
+        oajs.setConfig({
+          debugging: {
+            enabled: true,
+            intercept: [{ when: {} }]
+          }
+        });
+
+        oajs.requestBids({
+          bidsBackHandler: renderWinners,
+          timeout: PREBID_TIMEOUT
+        });
+      });
+
+      function renderWinners() {
+        oajs.getBestBids().forEach(function (bid) {
+          oajs.renderBid(bid);
+        });
+      }
+    </script>
+</head>
+
+<body>
+<h2>Prebid.js Test</h2>
+<h5>Div-1</h5>
+<div id='div-1'></div>
+</body>
+
+</html>
