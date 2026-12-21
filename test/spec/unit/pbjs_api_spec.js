@@ -29,8 +29,6 @@ import { getCreativeRenderer } from '../../../src/creativeRenderers.js';
 import { getBidToRender } from '../../../src/adRendering.js';
 import { BID_STATUS, EVENTS, GRANULARITY_OPTIONS, PB_LOCATOR, TARGETING_KEYS } from 'src/constants.js';
 import { getGlobal } from '../../../src/prebidGlobal.js';
-import { BANNER, NATIVE, VIDEO } from '../../../src/mediaTypes.js';
-import { nativeAdapters } from '../../../src/native.js';
 import { targetingConfigApi } from '../../mocks/gpt.js';
 
 var assert = require('chai').assert;
