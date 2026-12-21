@@ -825,7 +825,7 @@ describe('adapterManager tests', function () {
       const s2sRequestIds = bidRequests.filter(br => br.src === 's2s').map(br => br.bidderRequestId);
       expect(s2sRequestIds).to.not.be.empty;
       expect(onTimelyResponse.args.map(([id]) => id)).to.have.members(s2sRequestIds);
-      sinon.assert.calledWithMatch(utils.logError, 'prebidServer Bid Adapter emitted an uncaught error when parsing their bidRequest');
+      sinon.assert.calledWithMatch(utils.logError, 'openadsServer Bid Adapter emitted an uncaught error when parsing their bidRequest');
 
       delete adapterManager.bidderRegistry['rubicon'];
     });
