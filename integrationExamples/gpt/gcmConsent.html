@@ -94,8 +94,8 @@
     <script>
         var PREBID_TIMEOUT = 1500;
         var AD_UNIT = 'div-gpt-ad-1460505748561-0';
-        var pbjs = pbjs || {};
-        pbjs.que = pbjs.que || [];
+        var oajs = oajs || {};
+        oajs.que = oajs.que || [];
         var googletag = googletag || {};
         googletag.cmd = googletag.cmd || [];
 
@@ -119,7 +119,7 @@
                 } catch (e) { ics = 'unreadable: ' + e; }
                 try { region = tag.xcd.ip_geo_data_cache.get(); } catch (e) {}
                 return {
-                    consent: window.pbjs && pbjs.getConsentMetadata ? pbjs.getConsentMetadata().gcm : null,
+                    consent: window.oajs && oajs.getConsentMetadata ? oajs.getConsentMetadata().gcm : null,
                     auctions: demo.auctions.map(function (a) { return { waitedMs: a.waitedMs, requestedAt: a.requestedAt, gcm: a.regs && a.regs.ext && a.regs.ext.gcm, eids: (a.eids || []).length }; }),
                     gtagLoadedAt: demo.gtagLoadedAt != null && demo.configuredAt != null ? Math.round(demo.gtagLoadedAt - demo.configuredAt) : demo.gtagLoadedAt != null,
                     ics: ics,
@@ -166,12 +166,12 @@
             setTimeout(load, Number(qs.get('gtagdelay')));
             return Promise.resolve();
         };
-        var loadPrebid = function () { return loadScript('../../build/dev/prebid.js'); };
+        var loadPrebid = function () { return loadScript('../../build/dev/openads.js'); };
 
         loadScript('https://securepubads.g.doubleclick.net/tag/js/gpt.js');
         if (GTAG_ORDER === 'after') {
             // gtag.js is requested only once Prebid has run its queue, and so wrapped dataLayer.push
-            pbjs.que.push(function () { setTimeout(loadGtag); });
+            oajs.que.push(function () { setTimeout(loadGtag); });
             loadPrebid();
         } else {
             loadGtag().then(loadPrebid);
@@ -179,19 +179,19 @@
 
         googletag.cmd.push(function () {
             googletag.pubads().disableInitialLoad();
-            googletag.defineSlot('/19968336/header-bid-tag-0', [[300, 250]], AD_UNIT).addService(googletag.pubads());
+            googletag.defineSlot('/92296675/header-bid-tag-0', [[300, 250]], AD_UNIT).addService(googletag.pubads());
             googletag.pubads().enableSingleRequest();
             googletag.enableServices();
         });
 
         function runAuction() {
-            pbjs.que.push(function () {
+            oajs.que.push(function () {
                 demo.requestedAt = performance.now();
-                pbjs.requestBids({
+                oajs.requestBids({
                     timeout: PREBID_TIMEOUT,
                     bidsBackHandler: function () {
                         googletag.cmd.push(function () {
-                            pbjs.setTargetingForGPTAsync();
+                            oajs.setTargetingForGPTAsync();
                             googletag.pubads().refresh();
                         });
                         render();
@@ -200,7 +200,7 @@
             });
         }
 
-        pbjs.que.push(function () {
+        oajs.que.push(function () {
             var gcm = Object.assign({ timeout: 500 }, JSON.parse(qs.get('gcm') || '{}'));
             if (qs.get('regionp') != null) {
                 var regionp = JSON.parse(qs.get('regionp'));
@@ -216,7 +216,7 @@
                 });
             }
             if (qs.get('probe')) {
-                pbjs.registerAnalyticsAdapter({
+                oajs.registerAnalyticsAdapter({
                     code: 'probe',
                     adapter: {
                         enableAnalytics: function () {
@@ -239,7 +239,7 @@
                 });
             }
             demo.configuredAt = performance.now();
-            pbjs.setConfig({
+            oajs.setConfig({
                 debug: qs.get('pbjs_debug') === 'true',
                 consentManagement: qs.get('nogcm') ? {} : { gcm: gcm },
                 userSync: { userIds: userIds, auctionDelay: userIds.length > 1 ? 300 : 0 },
@@ -249,7 +249,7 @@
                     device: { geo: { lat: 40.712776, lon: -74.005974 } }
                 }
             });
-            pbjs.enableAnalytics({
+            oajs.enableAnalytics({
                 provider: 'generic',
                 options: {
                     batchSize: 1,
@@ -260,8 +260,8 @@
                     }
                 }
             });
-            if (qs.get('probe')) pbjs.enableAnalytics({ provider: 'probe' });
-            pbjs.onEvent('bidRequested', function (bidderRequest) {
+            if (qs.get('probe')) oajs.enableAnalytics({ provider: 'probe' });
+            oajs.onEvent('bidRequested', function (bidderRequest) {
                 demo.auctions.push({
                     waitedMs: Math.round(performance.now() - demo.requestedAt),
                     requestedAt: Math.round(demo.requestedAt - demo.configuredAt),
@@ -272,7 +272,7 @@
                     eids: bidderRequest.bids[0].userIdAsEids
                 });
             });
-            pbjs.addAdUnits([{
+            oajs.addAdUnits([{
                 code: AD_UNIT,
                 mediaTypes: { banner: { sizes: [[300, 250]] } },
                 bids: [{ bidder: 'openx', params: { unit: '539439964', delDomain: 'se-demo-d.openx.net' } }]
@@ -308,7 +308,7 @@
             });
             var last = demo.auctions[demo.auctions.length - 1];
             status.textContent = JSON.stringify({
-                consentMetadata: window.pbjs && pbjs.getConsentMetadata ? pbjs.getConsentMetadata() : null,
+                consentMetadata: window.oajs && oajs.getConsentMetadata ? oajs.getConsentMetadata() : null,
                 cookies: document.cookie,
                 auctions: demo.auctions.length,
                 analyticsEventsInLastAuction: demo.analyticsEvents.filter(function (e) { return e.auction === demo.auctions.length; }).length,
