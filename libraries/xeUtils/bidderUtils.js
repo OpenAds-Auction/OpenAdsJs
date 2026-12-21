@@ -101,7 +101,10 @@ export function buildRequests(validBidRequests, bidderRequest, endpoint) {
     url: endpoint + '/bid',
     data: JSON.stringify(requests),
     withCredentials: true,
-    bidderRequest
+    bidderRequest,
+    options: {
+      contentType: 'application/json',
+    }
   };
 }
 
