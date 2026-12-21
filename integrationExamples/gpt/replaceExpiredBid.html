@@ -14,7 +14,7 @@ With "Replace expired bids" checked, the slot shows the bid from a new auction; 
 
 <html>
 <head>
-    <script async src="../../build/dev/prebid.js"></script>
+    <script async src="../../build/dev/openads.js"></script>
     <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
     <style>
         body {
@@ -41,8 +41,8 @@ With "Replace expired bids" checked, the slot shows the bid from a new auction; 
 <h3>Events</h3>
 <div id="log"></div>
 <script>
-  window.pbjs = window.pbjs || {};
-  pbjs.que = pbjs.que || [];
+  window.oajs = window.oajs || {};
+  oajs.que = oajs.que || [];
 
   window.googletag = window.googletag || {};
   googletag.cmd = googletag.cmd || [];
@@ -80,19 +80,19 @@ With "Replace expired bids" checked, the slot shows the bid from a new auction; 
     }
     log(`replaceExpiredBid: running a new auction to replace ${expiredBid.adId}`);
     return new Promise((resolve) => {
-      pbjs.requestBids({
+      oajs.requestBids({
         adUnitCodes: [expiredBid.adUnitCode],
         timeout: PREBID_TIMEOUT,
         bidsBackHandler() {
           // returning nothing renders the expired bid as usual
-          resolve(pbjs.getHighestCpmBids(expiredBid.adUnitCode)[0]);
+          resolve(oajs.getHighestCpmBids(expiredBid.adUnitCode)[0]);
         }
       });
     });
   }
 
-  pbjs.que.push(function () {
-    pbjs.setConfig({
+  oajs.que.push(function () {
+    oajs.setConfig({
       debug: true,
       debugging: {
         enabled: true,
@@ -114,19 +114,19 @@ With "Replace expired bids" checked, the slot shows the bid from a new auction; 
       }
     });
 
-    pbjs.onEvent('auctionInit', () => {
+    oajs.onEvent('auctionInit', () => {
       auctionNo++;
     });
-    pbjs.onEvent('bidResponse', (bid) => {
+    oajs.onEvent('bidResponse', (bid) => {
       log(`bidResponse: ${bid.adId} (auction #${auctionNo}, ttl ${bid.ttl}s)`);
     });
-    pbjs.onEvent('expiredRender', (bid) => log(`expiredRender: ${bid.adId}`));
-    pbjs.onEvent('bidWon', (bid) => log(`bidWon: ${bid.adId}`));
-    pbjs.onEvent('adRenderSucceeded', ({ bid }) => log(`adRenderSucceeded: ${bid.adId}`));
-    pbjs.onEvent('adRenderFailed', ({ adId, reason }) => log(`adRenderFailed: ${adId} (${reason})`));
+    oajs.onEvent('expiredRender', (bid) => log(`expiredRender: ${bid.adId}`));
+    oajs.onEvent('bidWon', (bid) => log(`bidWon: ${bid.adId}`));
+    oajs.onEvent('adRenderSucceeded', ({ bid }) => log(`adRenderSucceeded: ${bid.adId}`));
+    oajs.onEvent('adRenderFailed', ({ adId, reason }) => log(`adRenderFailed: ${adId} (${reason})`));
 
-    pbjs.addAdUnits(adUnits);
-    pbjs.requestBids({
+    oajs.addAdUnits(adUnits);
+    oajs.requestBids({
       bidsBackHandler: setTargeting,
       timeout: PREBID_TIMEOUT
     });
@@ -135,9 +135,9 @@ With "Replace expired bids" checked, the slot shows the bid from a new auction; 
   // Targeting is set right after the auction, but the ad server is not called until "LOAD AD" is clicked.
   function setTargeting() {
     googletag.cmd.push(function () {
-      pbjs.que.push(function () {
-        pbjs.setTargetingForGPTAsync([AD_UNIT_CODE]);
-        log(`targeting set: hb_adid=${googletag.pubads().getSlots()[0].getTargeting('hb_adid')}`);
+      oajs.que.push(function () {
+        oajs.setTargetingForGPTAsync([AD_UNIT_CODE]);
+        log(`targeting set: oa_adid=${googletag.pubads().getSlots()[0].getTargeting('oa_adid')}`);
         startCountdown();
         document.getElementById('load').disabled = false;
       });
@@ -145,10 +145,10 @@ With "Replace expired bids" checked, the slot shows the bid from a new auction; 
   }
 
   function startCountdown() {
-    const [bid] = pbjs.getHighestCpmBids(AD_UNIT_CODE);
+    const [bid] = oajs.getHighestCpmBids(AD_UNIT_CODE);
     if (bid == null) return;
     // bids are considered expired `ttlBuffer` seconds before their TTL runs out
-    const expiresAt = bid.responseTimestamp + (bid.ttl - (pbjs.getConfig('ttlBuffer') ?? 1)) * 1000;
+    const expiresAt = bid.responseTimestamp + (bid.ttl - (oajs.getConfig('ttlBuffer') ?? 1)) * 1000;
     const el = document.getElementById('countdown');
     const timer = setInterval(() => {
       const left = Math.ceil((expiresAt - Date.now()) / 1000);
@@ -170,7 +170,7 @@ With "Replace expired bids" checked, the slot shows the bid from a new auction; 
   });
 
   googletag.cmd.push(function () {
-    googletag.defineSlot('/19968336/header-bid-tag-0', [[300, 250], [300, 600]], AD_UNIT_CODE).addService(googletag.pubads());
+    googletag.defineSlot('/92296675/header-bid-tag-0', [[300, 250], [300, 600]], AD_UNIT_CODE).addService(googletag.pubads());
     googletag.pubads().disableInitialLoad();
     googletag.pubads().enableSingleRequest();
     googletag.enableServices();
