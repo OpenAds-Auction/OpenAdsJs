@@ -45,7 +45,7 @@ flight fit its 64 KB quota.
 # Example
 
 ```javascript
-pbjs.enableAnalytics({
+oajs.enableAnalytics({
   provider: 'xe',
   options: {
     bidders: ['myXeAlias']
@@ -56,7 +56,7 @@ pbjs.enableAnalytics({
 An exchange that runs XE on its own domain and lists its own vendor in the CMP:
 
 ```javascript
-pbjs.enableAnalytics({
+oajs.enableAnalytics({
   provider: 'xe',
   options: {
     gvlid: 1456,
